@@ -1,5 +1,8 @@
 # ChangeLog
 
+## v3.1.1 2026-11-29
+Guarded SwiftUI's native `preservesGroup` case by SDK version so older visionOS SDKs can compile the hover backport.
+
 ## v3.1.0 2026-11-27
 Avoided Swift Playgrounds' manifest crash by skipping PackageDescription.Context.environment reads in its evaluator.
 Added user region, time zone, and preferred language to CurrentDevice and the initial Module fields, keeping immediately available values visible before detailed async module loading.

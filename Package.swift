@@ -7,7 +7,7 @@
 
 import PackageDescription
 
-let version = "3.1.0"
+let version = "3.1.1"
 let packageLibraryName = "Device"
 
 // Swift Playgrounds' package evaluator does not provide the encoded context

@@ -25,7 +25,12 @@ public struct BackportHoverEffectGroup {
 		case .activatesGroup: break
 		case .followsGroup: nativeBehavior = .followsGroup
 		case .ignoresGroup: nativeBehavior = .ignoresGroup
-		case .preservesGroup: if #available(visionOS 26, *) { nativeBehavior = .preservesGroup }
+		case .preservesGroup:
+			// The native case was added to the visionOS 26 SDK; runtime availability
+			// alone cannot hide the symbol from older SwiftUI modules.
+#if canImport(SwiftUI, _version: 7.0)
+			if #available(visionOS 26, *) { nativeBehavior = .preservesGroup }
+#endif
 		}
 		return .init(id: id, in: namespace, behavior: nativeBehavior)
 	}
